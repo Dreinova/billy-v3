@@ -1,26 +1,109 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ── Brand tokens ──────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-primary:        #6D58FF;
+  --color-primary-dark:   #362A89;
+  --color-primary-light:  #EDE9FF;
+  --color-brand-pale:     #951CEB;
+  --color-brand-gradient-start: #BC1EFA;
+  --color-brand-gradient-end:   #1E6FFA;
+
+  --color-dark:           #2B3044;
+  --color-grey-dark:      #404660;
+  --color-grey:           #8A91B4;
+  --color-grey-light:     #A6ACCD;
+  --color-light:          #BBC1E1;
+  --color-pale-bg:        #F5F4FF;
+
+  /* Semantic */
+  --color-success:        #28a745;
+  --color-success-bg:     #d4edda;
+  --color-success-text:   #155724;
+  --color-error:          #F04949;
+  --color-error-bg:       #fde8e8;
+  --color-error-text:     #7a1414;
+  --color-warning:        #f59e0b;
+  --color-warning-bg:     #fff3cd;
+  --color-info:           #6D58FF;
+  --color-info-bg:        #EDE9FF;
+
+  /* Typography */
+  --font-sans:    "Montserrat", sans-serif;
+
+  --text-xs:    0.6875rem;   /* 11px */
+  --text-sm:    0.8125rem;   /* 13px */
+  --text-base:  0.9375rem;   /* 15px */
+  --text-lg:    1.125rem;    /* 18px */
+  --text-xl:    1.5rem;      /* 24px */
+  --text-2xl:   2rem;        /* 32px */
+
+  /* Spacing */
+  --spacing-1:  4px;
+  --spacing-2:  8px;
+  --spacing-3:  12px;
+  --spacing-4:  16px;
+  --spacing-5:  20px;
+  --spacing-6:  24px;
+  --spacing-8:  32px;
+  --spacing-10: 40px;
+
+  /* Layout */
+  --sidebar-width-collapsed: 86px;
+  --sidebar-width-expanded:  240px;
+  --header-height:           64px;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  14px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:  0 4px 12px rgba(0,0,0,.10);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,.14);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Base ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-pale-bg);
+  color: var(--color-dark);
+  font-size: var(--text-base);
+  line-height: 1.6;
 }
+
+/* ── Brand gradient utility ──────────────────────────────── */
+.brand-gradient {
+  background: linear-gradient(
+    60deg,
+    #BC1EFA 0%,
+    #951CEB 28%,
+    #4B29F2 56%,
+    #1A2EDB 78%,
+    #1E6FFA 100%
+  );
+}
+
+.brand-gradient-text {
+  background: linear-gradient(90deg, #6D58FF 0%, #951CEB 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-light); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-grey); }
